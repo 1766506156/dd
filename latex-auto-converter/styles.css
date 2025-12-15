@@ -1,0 +1,227 @@
+:root {
+  --bg: #0b1020;
+  --panel: rgba(255, 255, 255, 0.06);
+  --panel2: rgba(255, 255, 255, 0.08);
+  --text: rgba(255, 255, 255, 0.92);
+  --muted: rgba(255, 255, 255, 0.65);
+  --border: rgba(255, 255, 255, 0.12);
+  --accent: #7c5cff;
+  --danger: #ff4d6d;
+  --shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica,
+    Arial, "Apple Color Emoji", "Segoe UI Emoji";
+  color: var(--text);
+  background: radial-gradient(1200px 600px at 20% 0%, rgba(124, 92, 255, 0.25), transparent 60%),
+    radial-gradient(900px 600px at 80% 30%, rgba(255, 77, 109, 0.16), transparent 50%),
+    linear-gradient(180deg, #060916, #0b1020);
+}
+
+.app {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.header {
+  padding: 22px 20px 12px 20px;
+}
+
+.title {
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.subtitle {
+  margin-top: 6px;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.main {
+  flex: 1;
+  display: grid;
+  gap: 14px;
+  grid-template-columns: 1fr;
+  padding: 14px 14px 0 14px;
+}
+
+@media (min-width: 980px) {
+  .main {
+    grid-template-columns: 1fr 1fr;
+    padding: 14px 20px 0 20px;
+  }
+}
+
+.panel {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  box-shadow: var(--shadow);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  min-height: 55vh;
+}
+
+.panelHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 12px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.06), rgba(255, 255, 255, 0.02));
+  border-bottom: 1px solid var(--border);
+}
+
+.panelTitle {
+  font-weight: 650;
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.panelActions {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+.btn {
+  appearance: none;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(124, 92, 255, 0.18);
+  color: rgba(255, 255, 255, 0.92);
+  padding: 8px 10px;
+  border-radius: 10px;
+  cursor: pointer;
+  font-size: 13px;
+  transition: transform 120ms ease, background 120ms ease, border-color 120ms ease;
+}
+
+.btn:hover {
+  transform: translateY(-1px);
+  background: rgba(124, 92, 255, 0.26);
+  border-color: rgba(124, 92, 255, 0.4);
+}
+
+.btn:active {
+  transform: translateY(0);
+}
+
+.btnGhost {
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.btnGhost:hover {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 255, 255, 0.22);
+}
+
+.toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  color: var(--muted);
+  user-select: none;
+}
+
+.toggle input {
+  accent-color: var(--accent);
+}
+
+.importRow {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--border);
+  background: rgba(0, 0, 0, 0.12);
+}
+
+.urlInput {
+  flex: 1;
+  min-width: 120px;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(0, 0, 0, 0.2);
+  color: rgba(255, 255, 255, 0.92);
+  padding: 9px 10px;
+  outline: none;
+}
+
+.urlInput:focus {
+  border-color: rgba(124, 92, 255, 0.5);
+}
+
+.source {
+  flex: 1;
+  width: 100%;
+  resize: none;
+  border: 0;
+  outline: none;
+  padding: 14px;
+  font-size: 14px;
+  line-height: 1.55;
+  color: rgba(255, 255, 255, 0.92);
+  background: transparent;
+}
+
+.preview {
+  flex: 1;
+  padding: 14px;
+  overflow: auto;
+}
+
+.preview :first-child {
+  margin-top: 0;
+}
+
+.preview a {
+  color: #b8a8ff;
+}
+
+.preview pre {
+  padding: 12px;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(0, 0, 0, 0.25);
+  overflow-x: auto;
+}
+
+.preview code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas,
+    "Liberation Mono", "Courier New", monospace;
+}
+
+.footer {
+  padding: 10px 14px 16px 14px;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+@media (min-width: 980px) {
+  .footer {
+    padding: 10px 20px 16px 20px;
+  }
+}
+
+.status {
+  min-height: 16px;
+}
+
+.katex-display {
+  overflow-x: auto;
+  overflow-y: hidden;
+}
